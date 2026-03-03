@@ -1,11 +1,11 @@
-<section class="hero-modern">
-    <div class="hero-inner">
-        <h1 class="hero-title">Find your student home — and the right roommates.</h1>
-        <p class="hero-subtext">Search by university, filter by budget and room type. We match you with compatible roommates based on lifestyle, origin, and preferences.</p>
-        <form action="/search" method="get" class="search-bar-premium" role="search">
+<section class="hero-cinematic">
+    <div class="hero-cinematic-inner">
+        <h1 class="hero-title">Trouvez votre logement étudiant. Les bons colocataires suivent.</h1>
+        <p class="hero-subtext">Logements proches de votre université avec matching intelligent basé sur votre profil.</p>
+        <form action="/search" method="get" class="search-card hero-search" role="search">
             <div class="search-field">
-                <label for="home-q">Université</label>
-                <input type="text" id="home-q" name="q" placeholder="Université ou ville..." value="" aria-label="Université ou ville">
+                <label for="home-q">Université ou ville</label>
+                <input type="text" id="home-q" name="q" placeholder="Rechercher une université..." value="" aria-label="Université ou ville">
             </div>
             <div class="search-divider"></div>
             <div class="search-field">
@@ -56,49 +56,16 @@
 </section>
 <?php endif; ?>
 
-<section class="section section-how" id="how-it-works">
-    <div class="section-inner">
-        <h2 class="section-title">Comment ça marche</h2>
-        <div class="how-grid">
-            <div class="how-step">
-                <div class="how-icon" aria-hidden="true">1</div>
-                <h3>Rechercher</h3>
-                <p>Choisissez votre université, budget et type de logement. Parcourez les annonces avec places disponibles.</p>
-            </div>
-            <div class="how-step">
-                <div class="how-icon" aria-hidden="true">2</div>
-                <h3>Comparer la compatibilité</h3>
-                <p>Consultez votre score de compatibilité avec les colocs et le résumé anonyme (âge, origine, habitudes).</p>
-            </div>
-            <div class="how-step">
-                <div class="how-icon" aria-hidden="true">3</div>
-                <h3>Postuler et emménager</h3>
-                <p>Postulez en un clic. Le propriétaire valide. Une fois accepté, vous faites partie de la colocation.</p>
-            </div>
-        </div>
-    </div>
-</section>
-
-<section class="section section-compat">
-    <div class="section-inner">
-        <h2 class="section-title">Matching intelligent</h2>
-        <p class="section-lead">Notre algorithme prend en compte ce qui compte pour une bonne colocation&nbsp;:</p>
-        <ul class="compat-list">
-            <li><span class="compat-badge">Même ville d’origine</span></li>
-            <li><span class="compat-badge">Âge proche</span></li>
-            <li><span class="compat-badge">Rythme de vie (propreté, sommeil)</span></li>
-            <li><span class="compat-badge">Logement adapté au genre</span></li>
-        </ul>
-    </div>
-</section>
-
 <section class="section section-listings">
     <div class="section-inner">
         <h2 class="section-title">Annonces à la une</h2>
         <?php if (empty($featuredListings)): ?>
         <div class="empty-state">
-            <p>Aucune annonce pour le moment. Inscrivez-vous comme propriétaire pour publier un logement.</p>
-            <a href="/register" class="btn btn-primary">S'inscrire</a>
+            <div class="empty-state-icon" aria-hidden="true">
+                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </div>
+            <p class="empty-state-message">Soyez le premier à publier un logement.</p>
+            <a href="/register" class="btn btn-primary btn-lg">S'inscrire comme propriétaire</a>
         </div>
         <?php else: ?>
         <div class="listings-grid">
@@ -112,6 +79,7 @@
                 <div class="listing-card-image-wrap">
                     <div class="listing-card-image"></div>
                     <span class="listing-card-price-tag"><?= number_format((float)$l['price']) ?> EGP<span>/mois</span></span>
+                    <span class="listing-card-occupancy"><?= $occupied ?> / <?= $total ?> places occupées</span>
                 </div>
                 <?php if ($user && $user['role'] === 'student'): ?>
                 <form action="/listings/<?= (int)$l['id'] ?>/favorite" method="post" class="listing-card-fav" onclick="event.preventDefault(); event.stopPropagation(); this.submit();">
@@ -125,14 +93,48 @@
                     <span class="listing-card-university"><?= \App\Helpers\e($l['university_name'] ?? '') ?></span>
                     <h3 class="listing-card-title"><?= \App\Helpers\e($l['title']) ?></h3>
                     <span class="listing-card-meta"><?= \App\Helpers\e($l['room_type'] ?? '') ?></span>
-                    <span class="listing-card-spots"><?= $occupied ?> / <?= $total ?> places</span>
                 </div>
             </a>
             <?php endforeach; ?>
         </div>
         <div class="section-cta">
-            <a href="/search" class="btn btn-primary">Voir toutes les annonces</a>
+            <a href="/search" class="btn btn-primary btn-lg">Voir toutes les annonces</a>
         </div>
         <?php endif; ?>
+    </div>
+</section>
+
+<section class="section section-how" id="how-it-works">
+    <div class="section-inner">
+        <h2 class="section-title">Comment ça marche</h2>
+        <div class="how-grid">
+            <div class="how-step">
+                <div class="how-icon" aria-hidden="true">1</div>
+                <h3>Rechercher</h3>
+                <p>Choisissez votre université, budget et type de logement.</p>
+            </div>
+            <div class="how-step">
+                <div class="how-icon" aria-hidden="true">2</div>
+                <h3>Comparer la compatibilité</h3>
+                <p>Consultez votre score de compatibilité et le résumé anonyme des colocataires.</p>
+            </div>
+            <div class="how-step">
+                <div class="how-icon" aria-hidden="true">3</div>
+                <h3>Postuler et emménager</h3>
+                <p>Postulez en un clic. Le propriétaire valide. Vous rejoignez la colocation.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section-compat">
+    <div class="section-inner">
+        <h2 class="section-title">Matching intelligent</h2>
+        <div class="compat-badges">
+            <span class="compat-badge">Même ville d’origine</span>
+            <span class="compat-badge">Âge proche</span>
+            <span class="compat-badge">Rythme de vie compatible</span>
+            <span class="compat-badge">Logement adapté au genre</span>
+        </div>
     </div>
 </section>

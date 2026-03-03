@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="/css/home.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body class="<?= isset($isHomePage) && $isHomePage ? 'page-home' : '' ?>">
     <header class="site-header <?= isset($isHomePage) && $isHomePage ? 'navbar-transparent' : '' ?>" id="site-header">
@@ -39,12 +39,14 @@
                 <a href="/" class="logo">HomeyHub</a>
                 <p>Logement étudiant et colocation intelligente</p>
             </div>
-            <div class="footer-links">
+            <nav class="footer-links">
                 <a href="/search">Annonces</a>
                 <a href="/search">Universités</a>
                 <a href="#how-it-works">Comment ça marche</a>
-                <?php if (!\App\Helpers\auth_user()): ?><a href="/register">S'inscrire</a><?php endif; ?>
                 <a href="/login">Connexion</a>
+            </nav>
+            <div class="footer-legal">
+                <p>© <?= date('Y') ?> HomeyHub. Tous droits réservés.</p>
             </div>
         </div>
     </footer>
